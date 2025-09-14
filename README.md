@@ -13,8 +13,6 @@ This project demonstrates autoscaling a consumer Deployment based on ActiveMQ qu
   - keda/
     - trigger-auth.yaml: KEDA TriggerAuthentication referencing the Secret
     - scaledobject.yaml: KEDA ScaledObject for `consumer`
-- docs/
-  - LinkedIn-post-fa.md: Short Persian post
 
 ## Prerequisites
 - Kubernetes cluster and kubectl
