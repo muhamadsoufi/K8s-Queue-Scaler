@@ -1,0 +1,13 @@
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: activemq-trigger-auth
+  namespace: messaging
+spec:
+  secretTargetRef:
+  - parameter: username
+    name: activemq-secret
+    key: username
+  - parameter: password
+    name: activemq-secret
+    key: password

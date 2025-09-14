@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer
+  namespace: messaging
+  labels:
+    app: consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consumer
+  template:
+    metadata:
+      labels:
+        app: consumer
+    spec:
+      containers:
+      - name: consumer
+        image: <REGISTRY>/<NAMESPACE>/consumer:<TAG>
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ACTIVEMQ_HOST
+          value: "queue.messaging.svc.cluster.local"
+        - name: ACTIVEMQ_PORT
+          value: "61616"
+        - name: ACTIVEMQ_QUEUE
+          value: "my_queue"
+        - name: ACTIVEMQ_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: activemq-secret
+              key: username
+        - name: ACTIVEMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: activemq-secret
+              key: password
+        # ... add other app-specific env vars as needed ...

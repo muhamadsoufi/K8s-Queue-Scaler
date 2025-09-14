@@ -1,0 +1,22 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: consumer-scaler
+  namespace: messaging
+spec:
+  scaleTargetRef:
+    name: consumer
+  minReplicaCount: 1
+  maxReplicaCount: 15
+  fallback:
+    failureThreshold: 3
+    replicas: 2
+  triggers:
+  - type: activemq
+    metadata:
+      managementEndpoint: "queue.messaging.svc.cluster.local:8161"
+      destinationName: "my_queue"
+      brokerName: "localhost"
+      targetQueueSize: "30"
+    authenticationRef:
+      name: activemq-trigger-auth
